@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#050508">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="DON Fight Club — арена, маркетплейс NFT, турниры">
+  <title>DON Fight Club</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+  <div class="menu-bg" aria-hidden="true">
+    <video
+      class="menu-bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      disablepictureinpicture
+      tabindex="-1"
+    >
+      <source src="assets/menu/background/background.mp4" type="video/mp4">
+    </video>
+    <div class="menu-bg-scrim"></div>
+  </div>
+
+  <div id="main-ui">
+    <header class="top-bar" aria-label="Top bar">
+      <button id="lang-toggle" type="button" aria-label="Language">EN</button>
+      <button id="music-toggle" type="button" aria-label="Music">🔇</button>
+    </header>
+
+    <nav class="arc-buttons" id="arc-buttons" aria-label="Main menu"></nav>
+
+    <div class="main-content">
+      <h1>DON Fight Club</h1>
+      <p id="menu-hint" data-i18n="menu.hint">Promo battle vs boss DON · NFT marketplace · tournaments</p>
+      <p class="menu-sub" data-i18n="menu.sub">Collect stickers and upgrade your fighter in Nexus Lab</p>
+    </div>
+  </div>
+
+  <div id="tab-overlay" class="tab-overlay hidden" role="dialog" aria-modal="true">
+    <div class="tab-panel" id="tab-panel"></div>
+  </div>
+
+  <audio id="bg-music" src="assets/menu/sounds/background/background_menu_sound.mp3" loop preload="auto"></audio>
+
+  <script src="js/hub-bridge.js"></script>
+  <script src="js/rewards-config.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

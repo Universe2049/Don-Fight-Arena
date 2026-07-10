@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#050508">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="DON Fight Arena — NFT Marketplace">
+  <title>DON Fight — Marketplace</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div id="app">
+    <header class="header" id="header">
+      <button class="hub-back-btn" id="btn-hub-back" type="button" aria-label="В главное меню">← Меню</button>
+      <img class="header-img" src="assets/background/head.png" alt="DON Fight Arena — Nexus Lab Marketplace" width="1572" height="360">
+      <div class="balance-panel balance-panel--header" id="balance-panel-header">
+        <div class="balance-frame">
+          <div class="balance-item balance-item--soul">
+            <span class="balance-label">SOUL</span>
+            <span class="balance-sep" aria-hidden="true">—</span>
+            <span class="balance-amount" data-balance="soul">0</span>
+          </div>
+          <div class="balance-item balance-item--don">
+            <span class="balance-label">DON</span>
+            <span class="balance-sep" aria-hidden="true">—</span>
+            <span class="balance-amount" data-balance="don">800</span>
+          </div>
+          <div class="balance-item balance-item--usdt">
+            <span class="balance-label">USDT</span>
+            <span class="balance-sep" aria-hidden="true">—</span>
+            <span class="balance-amount" data-balance="usdt">800</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="screen active" id="screen-inventory">
+        <div class="nexus-hero" id="nexus-hero">
+          <img class="nexus-hero-img" src="assets/background/nexus.png" alt="Nexus Lab" width="1323" height="1166">
+          <div class="balance-panel balance-panel--hero" id="balance-panel-hero">
+            <div class="balance-frame">
+              <div class="balance-item balance-item--soul">
+                <span class="balance-label">SOUL</span>
+                <span class="balance-sep" aria-hidden="true">—</span>
+                <span class="balance-amount" data-balance="soul">0</span>
+              </div>
+              <div class="balance-item balance-item--don">
+                <span class="balance-label">DON</span>
+                <span class="balance-sep" aria-hidden="true">—</span>
+                <span class="balance-amount" data-balance="don">800</span>
+              </div>
+              <div class="balance-item balance-item--usdt">
+                <span class="balance-label">USDT</span>
+                <span class="balance-sep" aria-hidden="true">—</span>
+                <span class="balance-amount" data-balance="usdt">800</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="inventory-content">
+          <div class="screen-title">NFT Inventory</div>
+          <div class="empty-hint" id="empty-hint">
+            <p>Inventory is empty. Buy a Common NFT in the Shop.</p>
+            <button class="btn btn-primary" id="btn-go-shop" type="button">Go to Shop</button>
+          </div>
+          <div class="inventory-grid" id="inventory-grid"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-shop">
+        <div class="screen-title">Common Shop</div>
+        <p class="shop-hint">Sharpen to +10 → exchange for Rare. Base stats: Rare 50 · Epic 80 · Legend 120 (+5 per sharpen).</p>
+        <div class="shop-grid">
+          <article class="shop-card">
+            <div class="shop-nft-preview">
+              <img src="assets/nft/Digital_neakers.jpg" alt="Digital Sneakers">
+            </div>
+            <h3 class="shop-item-name">Digital Sneakers</h3>
+            <p class="shop-item-stat"><span class="stat-tag dex">DEX</span> Stamina</p>
+            <div class="shop-price">1 Soul</div>
+            <button class="btn btn-primary" data-buy-type="sneakers" type="button">Buy</button>
+          </article>
+          <article class="shop-card">
+            <div class="shop-nft-preview">
+              <img src="assets/nft/Cyber_phone.jpg" alt="Cyber Phone">
+            </div>
+            <h3 class="shop-item-name">Cyber Phone</h3>
+            <p class="shop-item-stat"><span class="stat-tag str">STR</span> Attack</p>
+            <div class="shop-price">1 Soul</div>
+            <button class="btn btn-primary" data-buy-type="phone" type="button">Buy</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-exchange">
+        <div class="screen-title">Grade Exchange</div>
+        <div class="exchange-flow">
+          <div class="exchange-node"><div class="label">Common</div><div class="value" style="color:var(--common)">+10</div></div>
+          <span class="exchange-arrow">→</span>
+          <div class="exchange-node"><div class="label">Rare</div><div class="value" style="color:var(--rare)">+0</div></div>
+          <span class="exchange-arrow">→</span>
+          <div class="exchange-node"><div class="label">Epic</div><div class="value" style="color:var(--epic)">+0</div></div>
+          <span class="exchange-arrow">→</span>
+          <div class="exchange-node"><div class="label">Legend</div><div class="value" style="color:var(--legend)">+0</div></div>
+        </div>
+        <p class="exchange-desc">Upgrade chain: <strong>Common +10 → Rare +10 → Epic +10 → Legend</strong>. Cost basis carries over on exchange.</p>
+        <div class="detail-panel" id="exchange-hint">
+          <p class="hint-text">No NFT ready for exchange. Sharpen to +10.</p>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-economy">
+        <div class="screen-title">Expected Cost</div>
+        <p class="economy-desc">Rare +1–5, Epic +1–4, Legend +1–3 = 100%. Then −5%/level. Includes break refunds (DP).</p>
+        <div class="grade-tabs" id="economy-grade-tabs"></div>
+        <div class="economy-table-wrap">
+          <table class="economy-table" id="economy-table">
+            <thead>
+              <tr>
+                <th>Lvl</th>
+                <th>Exp. Soul</th>
+                <th>Clean path</th>
+                <th>Refund 60%</th>
+                <th>Chance +1</th>
+              </tr>
+            </thead>
+            <tbody id="economy-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-screen="inventory" type="button"><span class="nav-icon">🎒</span><span>Inventory</span></button>
+    <button class="nav-btn" data-screen="shop" type="button"><span class="nav-icon">🛒</span><span>Shop</span></button>
+    <button class="nav-btn" data-screen="exchange" type="button"><span class="nav-icon">🔄</span><span>Exchange</span></button>
+    <button class="nav-btn" data-screen="economy" type="button"><span class="nav-icon">📊</span><span>Economy</span></button>
+    <button class="nav-btn nav-btn-menu" id="btn-menu-nav" type="button"><span class="nav-icon">🏠</span><span>Меню</span></button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+  <div class="flash-overlay" id="flash-overlay"></div>
+
+  <div class="nft-focus-overlay" id="nft-focus-overlay" hidden aria-hidden="true">
+    <div class="nft-focus-backdrop" id="nft-focus-backdrop"></div>
+    <article class="nft-focus-card" id="detail-panel">
+      <button class="nft-focus-close" id="nft-focus-close" type="button" aria-label="Close">✕</button>
+      <div class="nft-focus-hero" id="detail-preview">
+        <img id="detail-preview-img" src="" alt="" hidden>
+        <span id="detail-preview-icon">⚪</span>
+        <div class="nft-focus-hero-glow"></div>
+      </div>
+      <div class="nft-focus-body">
+        <div class="detail-header">
+          <div class="detail-info">
+            <span class="nft-focus-grade" id="detail-grade">Common</span>
+            <h3 id="detail-name">Common NFT</h3>
+            <div class="enhance" id="detail-level">+0</div>
+          </div>
+        </div>
+        <div class="nft-stats" id="nft-stats">
+          <div class="stat-box">
+            <span class="stat-label" id="stat-label">Stamina</span>
+            <span class="stat-code stat-tag dex" id="stat-code">DEX</span>
+            <span class="stat-value" id="stat-value">0</span>
+            <span class="stat-next" id="stat-next"></span>
+          </div>
+        </div>
+        <div class="detail-desc" id="detail-desc"></div>
+        <div class="sharpen-bar-wrap">
+          <div class="sharpen-bar-label">
+            <span>Sharpen</span>
+            <span id="sharpen-progress-text">0 / 10</span>
+          </div>
+          <div class="sharpen-bar">
+            <div class="sharpen-bar-fill" id="sharpen-bar-fill"></div>
+          </div>
+        </div>
+        <div class="chance-pill" id="chance-pill">
+          <span>🎲</span>
+          <span id="chance-text">—</span>
+        </div>
+        <div class="action-row">
+          <button class="btn btn-sharpen" id="btn-sharpen" type="button">Sharpen</button>
+          <button class="btn btn-exchange" id="btn-exchange" type="button" hidden>Exchange</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="sharpen-overlay" id="sharpen-overlay" hidden aria-hidden="true">
+    <div class="sharpen-backdrop"></div>
+    <div class="sharpen-stage" id="sharpen-stage">
+      <div class="sharpen-ring sharpen-ring-outer"></div>
+      <div class="sharpen-ring sharpen-ring-inner"></div>
+      <div class="sharpen-sparks" id="sharpen-sparks"></div>
+      <div class="sharpen-nft-card" id="sharpen-nft-card">
+        <img class="sharpen-nft-img" id="sharpen-nft-img" src="" alt="" hidden>
+        <span class="sharpen-nft-icon" id="sharpen-nft-icon">⚪</span>
+        <span class="sharpen-nft-level" id="sharpen-nft-level">+0</span>
+        <span class="sharpen-nft-stat" id="sharpen-nft-stat"></span>
+      </div>
+      <div class="sharpen-hammer">⚒</div>
+      <p class="sharpen-status" id="sharpen-status">Sharpening...</p>
+      <div class="sharpen-timer-bar"><div class="sharpen-timer-fill" id="sharpen-timer-fill"></div></div>
+    </div>
+    <div class="sharpen-result" id="sharpen-result" hidden>
+      <div class="result-burst" id="result-burst"></div>
+      <div class="result-card" id="result-card">
+        <div class="result-icon" id="result-icon">✨</div>
+        <h2 class="result-title" id="result-title">Success!</h2>
+        <p class="result-subtitle" id="result-subtitle">+1</p>
+        <p class="result-detail" id="result-detail"></p>
+        <p class="result-stat" id="result-stat" hidden></p>
+        <div class="result-refund" id="result-refund" hidden>
+          <span class="refund-icon">👻</span>
+          <span id="result-refund-amount">+0 Soul</span>
+        </div>
+        <button class="btn btn-primary result-btn" id="sharpen-result-close" type="button">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/hub-bridge.js"></script>
+  <script src="../js/rewards-config.js"></script>
+  <script src="../js/rewards.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/economy-db.js"></script>
+  <script src="js/economy.js"></script>
+  <script src="js/nft-engine.js"></script>
+  <script src="js/game-state.js"></script>
+  <script src="js/sharpen-fx.js"></script>
+  <script src="js/integration.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

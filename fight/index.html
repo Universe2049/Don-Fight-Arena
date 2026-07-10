@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#050508">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="DON Fight Arena — tactical interactive fighting in the coliseum. Telegram Mini App.">
+  <title>DON Fight Arena</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div id="rotate-overlay">
+    <div class="rotate-icon">📱</div>
+    <div class="rotate-title" data-i18n="fight.rotate.title">Rotate your device</div>
+    <p class="rotate-sub" data-i18n="fight.rotate.sub">DON Fight Arena works in landscape only. Turn your phone sideways to enter the coliseum.</p>
+  </div>
+
+  <div id="loading-screen">
+    <div class="loader-coliseum"></div>
+    <p class="loading-text" data-i18n="fight.loading">LOADING ARENA...</p>
+  </div>
+
+  <div id="app">
+
+    <div class="video-layer">
+      <div id="youtube-player"></div>
+      <div id="video-blocker" aria-hidden="true"></div>
+      <div class="video-vignette"></div>
+    </div>
+
+    <div class="ui-layer">
+
+      <div class="hud-vitals">
+        <button class="btn-hub-back hidden" id="btn-back-menu" type="button" data-i18n-aria="fight.backMenu">←</button>
+        <div class="vitals-col vitals-player">
+          <div class="vital-block hp-block" id="player-hp-wrap">
+            <div class="vital-head">
+              <span class="vital-name player" data-i18n="fight.hp">❤ HP</span>
+              <span class="vital-value" id="player-hp-text">150 / 150</span>
+            </div>
+            <div class="vital-track hp-track">
+              <div class="vital-fill player" id="player-hp" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="vital-block stamina-block">
+            <div class="vital-head">
+              <span class="vital-name stamina" data-i18n="fight.stamina">⚡ Stamina</span>
+              <span class="vital-value" id="stamina-text">200 / 200</span>
+            </div>
+            <div class="vital-track stamina-track">
+              <div class="vital-fill stamina" id="stamina-bar" style="width:100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitals-center">
+          <span class="round-center-label" data-i18n="fight.round">Round</span>
+          <span class="round-center-num" id="round-num">—</span>
+        </div>
+
+        <div class="vitals-col vitals-boss">
+          <div class="vital-block boss-block">
+            <div class="vital-head">
+              <span class="vital-name enemy">DON</span>
+              <span class="vital-tag">D111</span>
+            </div>
+            <div class="vital-track boss-track">
+              <div class="vital-fill enemy" style="width:100%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <header class="hud-top">
+        <div class="hud-brand">⚔ DON</div>
+        <div class="hud-stats">
+          <span class="stat-value cyan" id="video-time">0:00</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="fight-progress" style="width:0%"></div>
+          </div>
+        </div>
+      </header>
+
+      <aside class="panel-side panel-left">
+        <div class="panel-label defense" data-i18n="fight.defense">Defense</div>
+        <button class="fight-btn zone-btn def-btn def-1" data-defense="0" data-kind="def" type="button" data-i18n-aria="fight.defense">
+          <img class="btn-sprite" src="Assets/empty.png" alt="" draggable="false">
+          <span class="btn-text" data-i18n="fight.zone.head">Head</span>
+        </button>
+        <button class="fight-btn zone-btn def-btn def-2" data-defense="1" data-kind="def" type="button" data-i18n-aria="fight.defense">
+          <img class="btn-sprite" src="Assets/empty.png" alt="" draggable="false">
+          <span class="btn-text" data-i18n="fight.zone.body">Body</span>
+        </button>
+        <button class="fight-btn zone-btn def-btn def-3" data-defense="2" data-kind="def" type="button" data-i18n-aria="fight.defense">
+          <img class="btn-sprite" src="Assets/empty.png" alt="" draggable="false">
+          <span class="btn-text" data-i18n="fight.zone.stomach">Stomach</span>
+        </button>
+      </aside>
+
+      <main class="arena-center">
+        <div class="round-display hidden" id="round-display">
+          <div class="round-ring" id="round-ring">
+            <svg viewBox="0 0 72 72">
+              <circle class="bg" cx="36" cy="36" r="30"/>
+              <circle class="fg" id="round-ring-fg" cx="36" cy="36" r="30"/>
+            </svg>
+            <div class="round-num" id="round-countdown">5</div>
+          </div>
+          <span class="round-label" data-i18n="fight.untilStrike">until strike</span>
+        </div>
+
+        <div id="result-flash"></div>
+        <div class="state-badge" id="state-badge" data-i18n="fight.state.idle">Waiting</div>
+      </main>
+
+      <aside class="panel-side panel-right">
+        <div class="panel-label attack" data-i18n="fight.attack">Attack</div>
+        <button class="fight-btn zone-btn atk-btn atk-1" data-attack="0" data-kind="atk" type="button" data-i18n-aria="fight.attack">
+          <img class="btn-sprite" src="Assets/empty.png" alt="" draggable="false">
+          <span class="btn-text" data-i18n="fight.zone.head">Head</span>
+        </button>
+        <button class="fight-btn zone-btn atk-btn atk-2" data-attack="1" data-kind="atk" type="button" data-i18n-aria="fight.attack">
+          <img class="btn-sprite" src="Assets/empty.png" alt="" draggable="false">
+          <span class="btn-text" data-i18n="fight.zone.body">Body</span>
+        </button>
+        <button class="fight-btn zone-btn atk-btn atk-3" data-attack="2" data-kind="atk" type="button" data-i18n-aria="fight.attack">
+          <img class="btn-sprite" src="Assets/empty.png" alt="" draggable="false">
+          <span class="btn-text" data-i18n="fight.zone.stomach">Stomach</span>
+        </button>
+      </aside>
+
+      <div class="fight-console collapsed" id="fight-console">
+        <button class="fight-console-head" id="btn-log-toggle" type="button" aria-expanded="false">
+          <span data-i18n="fight.log">Battle log</span>
+          <span class="log-chevron" aria-hidden="true">▸</span>
+        </button>
+        <div class="fight-console-body" id="fight-log" role="log" aria-live="polite"></div>
+      </div>
+
+      <div class="code-dock">
+        <div class="code-display" id="code-display">D000_A000</div>
+        <div class="code-cost" id="code-cost">Move D000_A000 · free</div>
+      </div>
+
+      <div class="skip-dock" data-i18n-aria="fight.skip.aria">
+        <button class="btn-skip-mini" id="btn-skip-dialogues" type="button" data-i18n-title="fight.skip.dialogue" data-i18n="fight.skip.dialogue">⏭ Dialogue</button>
+        <button class="btn-skip-mini" id="btn-skip-fight" type="button" data-i18n-title="fight.skip.fight" data-i18n="fight.skip.fight">⚔ Fight</button>
+        <button class="btn-skip-mini" id="btn-skip-finale" type="button" data-i18n-title="fight.skip.finale" data-i18n="fight.skip.finale">🏁 Finale</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay-screen" id="start-overlay">
+    <div class="cta-card">
+      <h2 data-i18n="fight.start.title">The coliseum awaits</h2>
+      <p class="start-reward" data-i18n="fight.start.reward">🎁 Complete 12 rounds — earn +20 SOUL</p>
+      <p data-i18n="fight.start.text">Pick defense and attack zones each round. Hold 5 seconds per round. Survive all 12 rounds against DON to win +20 SOUL.</p>
+      <button class="btn-primary" id="btn-start-watch" type="button" data-i18n="fight.start.btn">
+        ▶ Start watching
+      </button>
+    </div>
+  </div>
+
+  <div class="overlay-screen hidden" id="ending-overlay">
+    <div class="cta-card">
+      <h2 id="ending-title" data-i18n="fight.end.victory">Victory!</h2>
+      <p id="ending-text" data-i18n="fight.ending.default">Fight over. The crowd chants your name in the DON Fight Arena coliseum.</p>
+      <button class="btn-primary" id="btn-restart" type="button" data-i18n="fight.restart.btn">
+        🔄 Play again
+      </button>
+    </div>
+  </div>
+
+  <script src="../js/hub-bridge.js"></script>
+  <script src="../js/rewards-config.js"></script>
+  <script src="../js/rewards.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="js/fight-engine.js"></script>
+  <script src="js/fight-timestamps.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
